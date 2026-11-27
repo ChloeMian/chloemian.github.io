@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chloë Mian — Academic homepage</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.20">
+
+  <style>
+    html {
+      overflow-y: scroll;
+    }
+
+    body {
+      background: #c0c0c0;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    article[role="tabpanel"] {
+      min-height: 300px;
+      padding: 25px;
+    }
+
+    article[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>Chloë Mian</h2>
+    <p>PhD student in Mathematics</p>
+    <p>Institut Fourier — Université Grenoble Alpes</p>
+  </header>
+
+  <menu role="tablist">
+    <li role="tab" aria-selected="true"><a href="#home">Home</a></li>
+    <li role="tab"><a href="#research">Research</a></li>
+    <li role="tab"><a href="#publications">Publications</a></li>
+    <li role="tab"><a href="#teaching">Teaching</a></li>
+    <li role="tab"><a href="#talks">Talks</a></li>
+    <li role="tab"><a href="#cv">CV</a></li>
+  </menu>
+
+  <article role="tabpanel" id="home">
+    <h3>About me</h3>
+
+    <p>I am a PhD student in mathematics at the
+    Institut Fourier, Université Grenoble Alpes.</p>
+
+    <fieldset>
+      <legend>Research interests</legend>
+      <ul>
+        <li>Mathematical biology</li>
+        <li>Probability</li>
+        <li>Population dynamics</li>
+        <li>Evolutionary processes</li>
+      </ul>
+    </fieldset>
+  </article>
+
+  <article role="tabpanel" id="research" hidden>
+    <h3>Research</h3>
+  </article>
+
+  <article role="tabpanel" id="publications" hidden>
+    <h3>Publications</h3>
+  </article>
+
+  <article role="tabpanel" id="teaching" hidden>
+    <h3>Teaching</h3>
+  </article>
+
+  <article role="tabpanel" id="talks" hidden>
+    <h3>Talks and conferences</h3>
+  </article>
+
+  <article role="tabpanel" id="cv" hidden>
+    <h3>Curriculum vitae</h3>
+  </article>
+
+  <script>
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', event => {
+        event.preventDefault();
+
+        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        panels.forEach(p => p.hidden = true);
+
+        tab.setAttribute('aria-selected', 'true');
+
+        const id = tab.querySelector('a').getAttribute('href');
+        document.querySelector(id).hidden = false;
+      });
+    });
+  </script>
+
+</body>
+</html>
